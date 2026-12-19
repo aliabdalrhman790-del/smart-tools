@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tools - أدوات ذكية</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  color: #172554;
+  text-align: center;
+}
+
+header {
+  background: #1e40af;
+  color: white;
+  padding: 25px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+input, button {
+  padding: 12px;
+  margin: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.result {
+  font-weight: bold;
+  color: #15803d;
+  margin-top: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Smart Tools</h1>
+<p>أدوات ذكية ومجانية لحياتك اليومية</p>
+<button onclick="toggleLanguage()">English / عربي</button>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2 id="title1">حساب النسبة المئوية</h2>
+<input type="number" id="num1" placeholder="الرقم">
+<input type="number" id="num2" placeholder="النسبة %">
+<br>
+<button onclick="percentage()">احسب</button>
+<div class="result" id="result1"></div>
+</div>
+
+<div class="card">
+<h2 id="title2">حساب الخصم</h2>
+<input type="number" id="price" placeholder="السعر">
+<input type="number" id="discount" placeholder="الخصم %">
+<br>
+<button onclick="calculateDiscount()">احسب السعر</button>
+<div class="result" id="result2"></div>
+</div>
+
+<div class="card">
+<h2 id="title3">حساب العمر</h2>
+<input type="date" id="birth">
+<br>
+<button onclick="calculateAge()">احسب عمري</button>
+<div class="result" id="result3"></div>
+</div>
+
+</div>
+
+<script>
+
+function percentage() {
+let a = Number(document.getElementById("num1").value);
+let b = Number(document.getElementById("num2").value);
+
+document.getElementById("result1").innerText =
+a * b / 100;
+}
+
+function calculateDiscount() {
+let p = Number(document.getElementById("price").value);
+let d = Number(document.getElementById("discount").value);
+
+let result = p - (p * d / 100);
+
+document.getElementById("result2").innerText =
+"السعر بعد الخصم: " + result;
+}
+
+function calculateAge() {
+let birth = new Date(document.getElementById("birth").value);
+
+if (!document.getElementById("birth").value) {
+document.getElementById("result3").innerText = "اختر تاريخ ميلادك";
+return;
+}
+
+let today = new Date();
+let age = today.getFullYear() - birth.getFullYear();
+
+let month = today.getMonth() - birth.getMonth();
+
+if (month < 0 || (month === 0 && today.getDate() < birth.getDate())) {
+age--;
+}
+
+document.getElementById("result3").innerText =
+"عمرك: " + age + " سنة";
+}
+
+function toggleLanguage() {
+let titles = [
+["حساب النسبة المئوية", "Percentage Calculator"],
+["حساب الخصم", "Discount Calculator"],
+["حساب العمر", "Age Calculator"]
+];
+
+let english = document.documentElement.lang === "ar";
+
+document.documentElement.lang = english ? "en" : "ar";
+document.documentElement.dir = english ? "ltr" : "rtl";
+
+titles.forEach((t, i) => {
+document.getElementById("title" + (i + 1)).innerText =
+english ? t[1] : t[0];
+});
+}
+
+</script>
+
+</body>
+</html>
